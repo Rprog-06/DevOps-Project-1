@@ -1,0 +1,29 @@
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+
+# AWS credentials
+.aws/
+*.pem
+*.key
+
+# Operating system
+.DS_Store
+Thumbs.db
+
