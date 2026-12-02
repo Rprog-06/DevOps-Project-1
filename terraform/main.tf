@@ -1,4 +1,3 @@
-
 resource "aws_security_group" "app" {
   name        = "${var.project_name}-sg"
   description = "Security group for Node.js application"
@@ -21,8 +20,19 @@ resource "aws_instance" "app" {
   subnet_id                   = data.aws_subnet.selected.id
   vpc_security_group_ids      = [aws_security_group.app.id]
   associate_public_ip_address = true
+
   user_data                   = file("${path.module}/user_data.sh")
   user_data_replace_on_change = true
+
+  lifecycle {
+    prevent_destroy = true
+
+    ignore_changes = [
+      user_data,
+      associate_public_ip_address
+    ]
+  }
+
   root_block_device {
     volume_size           = var.root_volume_size
     volume_type           = "gp3"
@@ -38,12 +48,13 @@ resource "aws_instance" "app" {
   credit_specification {
     cpu_credits = "standard"
   }
+
   iam_instance_profile = aws_iam_instance_profile.ec2_profile.name
 
   depends_on = [aws_iam_role_policy_attachment.ssm]
+
   tags = {
     Name        = "${var.project_name}-ec2"
     Environment = var.environment
   }
 }
-
