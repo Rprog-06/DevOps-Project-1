@@ -48,7 +48,6 @@ jobs:
         run: aws sts get-caller-identity
 
       - name: Deploy Docker container using SSM
-        if: ${{ false }}
         id: deploy
         env:
           INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
@@ -86,7 +85,6 @@ jobs:
           echo "Deployment command: $COMMAND_ID"
 
       - name: Wait for deployment
-        if: ${{ false }}
         env:
           INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
           COMMAND_ID: ${{ steps.deploy.outputs.command_id }}
