@@ -34,7 +34,7 @@ resource "aws_iam_role" "github_deploy" {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
 
-            "token.actions.githubusercontent.com:sub" = "repo:Rprog-06/DevOps-Project-1:ref:refs/heads/main"
+            "token.actions.githubusercontent.com:sub" = "repo:Rprog-06@145431249/DevOps-Project-1@1479340421:ref:refs/heads/main"
           }
         }
       }
