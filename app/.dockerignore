@@ -1,7 +1,38 @@
+# Dependencies
 node_modules
 npm-debug.log*
+
+# Git
 .git
+.gitignore
+
+# Environment variables
 .env
 .env.*
+
+# AWS credentials
+.aws/
+**/.aws/
+
+# Terraform files
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+
+# Private keys
+*.pem
+*.key
+
+# Docker configuration
 Dockerfile
 .dockerignore
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+coverage/
