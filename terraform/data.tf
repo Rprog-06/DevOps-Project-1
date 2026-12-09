@@ -9,24 +9,14 @@ data "aws_subnets" "default" {
   }
 }
 data "aws_ami" "amazon_linux" {
-  most_recent = true
-  owners      = ["amazon"]
+  owners = ["amazon"]
 
   filter {
-    name   = "name"
-    values = ["al2023-ami-2023.*-kernel-*-x86_64"]
-  }
-
-  filter {
-    name   = "architecture"
-    values = ["x86_64"]
-  }
-
-  filter {
-    name   = "state"
-    values = ["available"]
+    name   = "image-id"
+    values = ["ami-00661ea457b6438b0"]
   }
 }
+
 data "aws_subnet" "selected" {
   vpc_id            = data.aws_vpc.default.id
   availability_zone = var.availability_zone
